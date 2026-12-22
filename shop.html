@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtmΩs — Vape Shop</title>
+<style>
+  :root{
+    --aero1:#e6ffff; --aero2:#8fe3ff; --aero3:#4fc6ff;
+    --green1:#e0ff9a; --green2:#6fcf4a; --green3:#3ea832;
+    --ink:#17324d; --muted:#3c5b75;
+    --frame:rgba(255,255,255,.92);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Segoe UI",Tahoma,Verdana,sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,.95), transparent 28%),
+      radial-gradient(circle at 85% 8%, rgba(255,255,255,.7), transparent 24%),
+      radial-gradient(circle at 50% 0%, rgba(255,255,220,.35), transparent 40%),
+      linear-gradient(180deg,#2fb2ff 0%, #6fd0ff 24%, #b9efff 46%, #e6fbff 55%, #8fe060 56%, #56b83e 74%, #2f8a2a 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    transition:background .3s, color .3s;
+  }
+  body.dark{
+    --ink:#dff7ff; --muted:#9ed6e8;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(80,220,255,.18), transparent 30%),
+      radial-gradient(circle at 85% 8%, rgba(120,255,180,.14), transparent 26%),
+      radial-gradient(circle at 50% 0%, rgba(60,200,160,.12), transparent 40%),
+      linear-gradient(180deg,#06121a 0%, #0a2230 30%, #0d3040 55%, #0a3a2e 80%, #062018 100%);
+    background-attachment:fixed;
+  }
+  body.dark .aero-sky .cloud{opacity:.18;}
+  body.dark .aero-sky .sun{opacity:.35;}
+  body.dark .aero-sky .grass-strip{opacity:.35;}
+  body.dark header{
+    background:linear-gradient(180deg,rgba(10,34,48,.95),rgba(8,40,46,.9));
+    border-bottom:1px solid rgba(120,255,220,.25);
+  }
+  body.dark .win{
+    background:linear-gradient(180deg,rgba(16,44,58,.92),rgba(10,34,42,.88));
+    border-color:rgba(140,255,220,.35);
+  }
+  body.dark .win-head{
+    background:linear-gradient(180deg,rgba(20,60,76,.95),rgba(14,48,60,.92));
+    border-bottom:1px solid rgba(140,255,220,.25);
+    color:#aef7ff;
+  }
+  body.dark .card{
+    background:linear-gradient(160deg,rgba(20,70,88,.95) 0%,rgba(14,56,70,.9) 55%,rgba(16,70,58,.88) 100%);
+    border-color:rgba(140,255,220,.4);
+  }
+  body.dark .card h3{color:#aef7ff;}
+  body.dark .card p{color:#9ed6e8;}
+  body.dark .hero-inner{
+    background:linear-gradient(180deg,rgba(14,44,58,.9),rgba(10,36,44,.86));
+  }
+  body.dark .hero-inner h1{color:#aef7ff;text-shadow:0 2px 0 rgba(0,0,0,.3),0 6px 20px rgba(30,200,255,.25);}
+  body.dark .hero-inner p{color:#9ed6e8;}
+  body.dark .chip{
+    background:linear-gradient(180deg,#123a4a,#0c2c38);
+    border-color:rgba(140,255,220,.35);
+    color:#aef7ff;
+  }
+  body.dark .nav-links a, body.dark .side-nav a{
+    background:linear-gradient(180deg,#123a4a,#0c2c38);
+    border-color:rgba(140,255,220,.35);
+    color:#aef7ff;
+  }
+  body.dark .nav-links a:hover, body.dark .nav-links a.active,
+  body.dark .side-nav a:hover, body.dark .side-nav a.active{
+    background:linear-gradient(180deg,#1a5a6a,#124a58);
+    color:#e6ffff;
+  }
+  body.dark .flavor{
+    background:linear-gradient(180deg,#1a5a2e,#124a22);
+    border-color:rgba(140,255,220,.4);
+    color:#c9ffb0;
+  }
+  body.dark .price{color:#8fe3ff;}
+  body.dark .price small{color:#9ed6e8;}
+  body.dark .player{
+    background:linear-gradient(180deg,#103a4a,#0a2a34);
+    border-color:rgba(140,255,220,.35);
+  }
+  body.dark .pbtn{
+    background:linear-gradient(180deg,#1a5a6a,#124a58);
+    border-color:rgba(140,255,220,.4);
+    color:#aef7ff;
+  }
+  body.dark .track{color:#aef7ff;}
+  body.dark .artist{color:#9ed6e8;}
+  body.dark .volume .vol-ic{color:#aef7ff;}
+  body.dark footer{color:#9ed6e8;}
+  body.dark .modal{
+    background:linear-gradient(180deg,rgba(18,50,64,.97),rgba(12,40,48,.95));
+    border-color:rgba(140,255,220,.35);
+  }
+  body.dark .modal h3{color:#aef7ff;}
+  body.dark .field input,body.dark .field select{
+    background:linear-gradient(180deg,#0e3442,#0a2a34);
+    border-color:rgba(140,255,220,.35);
+    color:#dff7ff;
+  }
+  body.dark .field label{color:#aef7ff;}
+  body.dark .cart-bar{
+    background:linear-gradient(180deg,rgba(16,48,60,.97),rgba(10,36,44,.95));
+    border-color:rgba(140,255,220,.35);
+  }
+  body.dark .picker-item{
+    background:linear-gradient(180deg,#123a4a,#0c2c38);
+    border-color:rgba(140,255,220,.35);
+    color:#aef7ff;
+  }
+  body.dark .builder-box{
+    background:linear-gradient(180deg,rgba(16,60,70,.92),rgba(10,44,50,.88));
+    border-color:rgba(140,255,220,.35);
+  }
+  body.dark .builder-result{
+    background:linear-gradient(180deg,#0e3442,#0a2a34);
+    border-color:rgba(140,255,220,.35);
+    color:#aef7ff;
+  }
+  body.dark .sec-sub{color:#9ed6e8;}
+  body.dark .admin-row{
+    background:linear-gradient(180deg,rgba(16,48,60,.94),rgba(10,36,44,.88));
+    border-color:rgba(140,255,220,.35);
+  }
+  body.dark .admin-row .name{color:#aef7ff;}
+  body.dark .admin-row .meta{color:#9ed6e8;}
+  body.dark .mini-btn{
+    background:linear-gradient(180deg,#123a4a,#0c2c38);
+    border-color:rgba(140,255,220,.35);
+    color:#aef7ff;
+  }
+  body.dark .mini-btn.danger{
+    background:linear-gradient(180deg,#4a1a2a,#3a1220);
+    border-color:rgba(255,140,180,.4);
+    color:#ffb3c8;
+  }
+  body.dark .float-win{
+    background:linear-gradient(180deg,rgba(16,48,60,.95),rgba(10,36,44,.9));
+    border-color:rgba(140,255,220,.35);
+  }
+  body.dark .float-win .fw-head{
+    background:linear-gradient(180deg,#123a4a,#0c2c38);
+    border-bottom:1px solid rgba(140,255,220,.25);
+    color:#aef7ff;
+  }
+  body.dark .float-win .fw-body{color:#9ed6e8;}
+  body.dark .float-win .fw-body b{color:#aef7ff;}
+  body.dark .logo{color:#8fe3ff;}
+  body.dark .logo .omega{color:#7affb0;}
+  body.dark .toast{
+    background:linear-gradient(180deg,rgba(16,48,60,.96),rgba(10,36,44,.92));
+    border-color:rgba(140,255,220,.35);
+    color:#aef7ff;
+  }
+  body.dark .user-chip{
+    background:linear-gradient(180deg,#123a4a,#0c2c38);
+    border-color:rgba(140,255,220,.35);
+    color:#aef7ff;
+  }
+  body.dark .admin-tab{
+    background:linear-gradient(180deg,#123a4a,#0c2c38);
+    border-color:rgba(140,255,220,.35);
+    color:#aef7ff;
+  }
+  body.dark .admin-tab.active{
+    background:linear-gradient(180deg,#1a5a6a,#124a58);
+    color:#e6ffff;
+  }
+  body.dark .order-btn{
+    background:linear-gradient(180deg,#2a9fd6,#1a6fa8);
+    border-color:rgba(140,255,220,.5);
+    color:#e6ffff;
+  }
+  body.dark .btn-primary{
+    background:linear-gradient(180deg,#2a9fd6,#1a6fa8);
+    border-color:rgba(140,255,220,.5);
+    color:#e6ffff;
+  }
+  body.dark .picker-item:hover{
+    background:linear-gradient(180deg,#1a5a6a,#124a58);
+  }
+  body.dark .logout-btn{
+    background:linear-gradient(180deg,#4a1a2a,#3a1220);
+    border-color:rgba(255,140,180,.4);
+    color:#ffb3c8;
+  }
+
+  .aero-sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .aero-sky .cloud{
+    position:absolute;
+    background:radial-gradient(circle at 40% 40%, #fff 0%, rgba(255,255,255,.85) 40%, rgba(255,255,255,0) 72%);
+    border-radius:50%; filter:blur(2px); opacity:.75;
+    animation:cloudFloat 26s ease-in-out infinite alternate;
+  }
+  .aero-sky .cloud.c1{width:260px;height:110px;top:6%;left:-6%;animation-duration:30s;}
+  .aero-sky .cloud.c2{width:200px;height:90px;top:14%;right:-4%;animation-duration:24s;animation-delay:-8s;}
+  .aero-sky .cloud.c3{width:320px;height:130px;top:34%;left:20%;opacity:.45;animation-duration:36s;animation-delay:-14s;}
+  @keyframes cloudFloat{from{transform:translateX(-30px) translateY(0);}to{transform:translateX(40px) translateY(10px);}}
+  .aero-sky .sun{
+    position:absolute;top:24px;right:8%;width:110px;height:110px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, #fff 0%, #fff9c4 40%, #ffe066 70%, #ffd23f 100%);
+    box-shadow:0 0 70px 20px rgba(255,230,120,.75), 0 0 140px 40px rgba(255,230,120,.35); opacity:.9;
+  }
+  .aero-sky .grass-strip{
+    position:absolute;left:0;right:0;bottom:0;height:38vh;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.25), transparent 50%),
+      repeating-linear-gradient(100deg, rgba(255,255,255,.06) 0 2px, transparent 2px 14px),
+      linear-gradient(180deg, #8fe060 0%, #56b83e 35%, #2f8a2a 100%);
+    opacity:.85;
+    mask-image:linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
+    -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
+  }
+
+  .bubble-popper{
+    position:fixed;border-radius:50%;cursor:pointer;z-index:1;pointer-events:auto;
+    transition:transform .08s ease, opacity .08s ease, filter .08s ease;
+    will-change:transform;
+    background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 45%, rgba(255,255,255,.08) 80%, rgba(255,255,255,0) 100%) !important;
+    box-shadow:inset 0 0 18px rgba(255,255,255,.75), inset 0 -6px 14px rgba(255,255,255,.25), 0 6px 18px rgba(0,0,0,.15) !important;
+    border:1px solid rgba(255,255,255,.9); backdrop-filter:blur(1.5px); overflow:hidden;
+  }
+  .bubble-popper::before{
+    content:"";position:absolute;top:14%;left:16%;width:34%;height:26%;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,1), rgba(255,255,255,0) 70%);filter:blur(.5px);pointer-events:none;
+  }
+  .bubble-popper::after{
+    content:"";position:absolute;bottom:12%;right:14%;width:22%;height:18%;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.6), rgba(255,255,255,0) 70%);filter:blur(1px);pointer-events:none;
+  }
+  .bubble-popper:hover{transform:scale(1.08);filter:brightness(1.1);}
+  .bubble-popper.pop{animation:popOut .3s cubic-bezier(.2,.8,.3,1) forwards;pointer-events:none;}
+  @keyframes popOut{0%{transform:scale(1);opacity:1;}35%{transform:scale(1.4);opacity:.8;}100%{transform:scale(2.1);opacity:0;}}
+
+  .toast-stack{position:fixed;top:78px;right:18px;z-index:400;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:280px;}
+  .toast{
+    background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(214,242,255,.92));
+    border:1px solid #fff;border-radius:14px;padding:10px 14px;font-size:.82rem;font-weight:700;color:#0b4c8c;
+    box-shadow:0 8px 24px rgba(0,90,160,.3), inset 0 1px 0 #fff;
+    display:flex;align-items:center;gap:8px;animation:toastIn .25s ease-out;pointer-events:auto;backdrop-filter:blur(8px);
+  }
+  .toast.out{animation:toastOut .3s ease-in forwards;}
+  @keyframes toastIn{from{transform:translateX(40px) scale(.9);opacity:0;}to{transform:translateX(0) scale(1);opacity:1;}}
+  @keyframes toastOut{to{transform:translateX(40px) scale(.9);opacity:0;}}
+
+  /* ЦЕНТРИРОВАННЫЙ ЛЕЙАУТ */
+  .layout{
+    max-width:1180px;margin:0 auto;
+    display:flex;gap:16px;align-items:flex-start;
+    padding:18px 16px 210px;
+    position:relative;z-index:3;
+    justify-content:center;
+  }
+
+  /* САЙДБАР — прижат к левому краю контента */
+  .side-nav{
+    width:190px;flex-shrink:0;
+    position:sticky;top:78px;
+    display:flex;flex-direction:column;gap:8px;
+    background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(222,245,255,.76));
+    border:2px solid #fff;border-radius:16px;
+    padding:12px;
+    box-shadow:0 8px 24px rgba(0,90,160,.18), inset 0 1px 0 #fff;
+  }
+  .side-nav a{
+    text-decoration:none;color:#17466e;font-weight:700;font-size:.86rem;
+    padding:9px 13px;border-radius:999px;
+    background:linear-gradient(180deg,#ffffff,#cbeaff 55%,#a7d9ff);
+    border:1px solid #a9d8ff;
+    box-shadow:0 2px 0 #86c4ef, 0 4px 10px rgba(0,120,200,.15), inset 0 1px 0 #fff;
+    transition:.15s;position:relative;cursor:pointer;white-space:nowrap;
+    text-align:left;
+  }
+  .side-nav a:hover,.side-nav a.active{
+    background:linear-gradient(180deg,#f0fbff,#9fdcff 60%,#6cc4ff);
+    color:#063d7a;transform:translateY(-1px);
+    box-shadow:0 3px 0 #6bb6ea, 0 0 18px rgba(30,143,255,.45), inset 0 1px 0 #fff;
+  }
+  .side-nav .sn-title{
+    font-size:.75rem;font-weight:900;color:#0b4c8c;text-transform:uppercase;
+    letter-spacing:.5px;padding:4px 6px 2px;
+  }
+
+  .wrap{flex:1;min-width:0;max-width:900px;margin:0 auto;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(200,238,255,.86));
+    border-bottom:1px solid rgba(255,255,255,.95);
+    box-shadow:0 6px 22px rgba(0,90,160,.22); backdrop-filter:blur(14px);
+  }
+  .nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px;}
+  .logo{
+    font-size:1.65rem;font-weight:900;letter-spacing:.5px;color:#0b5ed7;
+    text-shadow:0 1px 0 #fff, 0 3px 12px rgba(30,143,255,.4);
+    display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;
+  }
+  .logo .omega{font-family:Georgia,serif;color:#16a34a;text-shadow:0 1px 0 #fff, 0 0 16px rgba(111,207,74,.9);}
+  .nav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .nav-links{display:flex;gap:6px;list-style:none;align-items:center;flex-wrap:wrap;}
+  .nav-links a{
+    text-decoration:none;color:#17466e;font-weight:700;font-size:.85rem;
+    padding:8px 13px;border-radius:999px;
+    background:linear-gradient(180deg,#ffffff,#cbeaff 55%,#a7d9ff);
+    border:1px solid #a9d8ff;
+    box-shadow:0 2px 0 #86c4ef, 0 4px 10px rgba(0,120,200,.15), inset 0 1px 0 #fff;
+    transition:.15s;position:relative;cursor:pointer;white-space:nowrap;
+  }
+  .nav-links a:hover,.nav-links a.active{
+    background:linear-gradient(180deg,#f0fbff,#9fdcff 60%,#6cc4ff);
+    color:#063d7a;transform:translateY(-1px);
+    box-shadow:0 3px 0 #6bb6ea, 0 0 18px rgba(30,143,255,.45), inset 0 1px 0 #fff;
+  }
+  .theme-btn{
+    border:1px solid #a9d8ff;cursor:pointer;font-size:1rem;
+    background:linear-gradient(180deg,#fff,#cfeaff);
+    border-radius:999px;padding:7px 12px;
+    color:#0b5ed7;font-weight:700;
+    box-shadow:0 2px 0 #86c4ef, inset 0 1px 0 #fff;
+  }
+  .theme-btn:hover{filter:brightness(1.05);}
+  .logout-btn{
+    border:1px solid #ff8fb0;cursor:pointer;font-size:.83rem;
+    background:linear-gradient(180deg,#ffe0ea,#ffb3c8);
+    border-radius:999px;padding:7px 14px;
+    color:#9c0b3a;font-weight:800;
+    box-shadow:0 2px 0 #e06b8a, inset 0 1px 0 #fff;
+    transition:.12s;
+  }
+  .logout-btn:hover{filter:brightness(1.05);transform:translateY(-1px);}
+  .burger{display:none;border:none;cursor:pointer;font-size:1.4rem;color:#0b5ed7;
+    background:linear-gradient(180deg,#fff,#cfeaff);border:1px solid #a9d8ff;border-radius:10px;padding:4px 10px;box-shadow:0 2px 0 #8cc4ef;}
+
+  .win{
+    background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(222,245,255,.76));
+    border:2px solid #fff;
+    border-radius:14px;
+    box-shadow:0 8px 24px rgba(0,90,160,.18), inset 0 1px 0 #fff, 0 0 0 1px rgba(111,207,74,.15);
+    overflow:hidden;
+    margin-top:18px;
+  }
+  .win-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:8px 14px;
+    background:linear-gradient(180deg,#f0fbff,#bfe8ff);
+    border-bottom:1px solid #fff;
+    font-weight:800;color:#0b4c8c;font-size:.92rem;
+  }
+  .win-head .dots{display:flex;gap:5px;}
+  .win-head .dots i{width:9px;height:9px;border-radius:50%;display:block;}
+  .win-head .dots i:nth-child(1){background:#ff6b6b;}
+  .win-head .dots i:nth-child(2){background:#ffd94a;}
+  .win-head .dots i:nth-child(3){background:#6fcf4a;}
+  .win-body{padding:16px 18px 18px;}
+
+  .hero-win .hero-banner{
+    height:220px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(255,255,255,.9), transparent 35%),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,.55), transparent 30%),
+      linear-gradient(180deg,#2fb2ff 0%, #6fd0ff 40%, #b9efff 58%, #7bd44f 59%, #3e9f35 100%);
+    border-bottom:1px solid #fff;
+  }
+  .hero-banner::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 12% 60%, rgba(255,255,255,.75) 0 16px, transparent 17px),
+      radial-gradient(circle at 35% 40%, rgba(255,255,255,.55) 0 9px, transparent 10px),
+      radial-gradient(circle at 72% 55%, rgba(255,255,255,.65) 0 20px, transparent 21px),
+      radial-gradient(circle at 90% 35%, rgba(255,255,255,.5) 0 11px, transparent 12px);
+    pointer-events:none;
+  }
+  .hero-banner .sun2{
+    position:absolute;right:44px;top:24px;width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle,#fff 0%,#fff7a8 45%,#ffd94a 100%);
+    box-shadow:0 0 46px rgba(255,230,120,.95), 0 0 90px rgba(255,230,120,.5);
+  }
+  .hero-banner .city2{
+    position:absolute;bottom:70px;left:0;right:0;height:70px;
+    background:repeating-linear-gradient(90deg,#7fb6d9 0 18px, #5d9cc4 18px 34px, #9ccbe8 34px 50px, #6aa9cf 50px 66px);
+    opacity:.55;
+    clip-path:polygon(0 60%,4% 40%,8% 55%,12% 20%,16% 50%,22% 35%,28% 60%,34% 30%,40% 55%,46% 15%,52% 50%,58% 32%,64% 58%,70% 25%,76% 52%,82% 38%,88% 60%,94% 28%,100% 55%,100% 100%,0 100%);
+  }
+  .hero-banner .wave{position:absolute;left:0;right:0;bottom:0;height:38px;background:linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.35));}
+  .hero-banner .drop{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff, rgba(255,255,255,.2) 60%, transparent 100%);
+    box-shadow:inset 0 0 12px rgba(255,255,255,.7), 0 0 16px rgba(255,255,255,.4);
+    animation:floatDrop 7s ease-in-out infinite alternate;
+  }
+  .hero-banner .drop.d1{width:28px;height:28px;left:18%;top:52%;animation-delay:0s;}
+  .hero-banner .drop.d2{width:18px;height:18px;left:38%;top:28%;animation-delay:-2s;}
+  .hero-banner .drop.d3{width:34px;height:34px;left:62%;top:40%;animation-delay:-4s;}
+  .hero-banner .drop.d4{width:22px;height:22px;left:80%;top:18%;animation-delay:-1s;}
+  @keyframes floatDrop{from{transform:translateY(0) scale(1);}to{transform:translateY(-14px) scale(1.1);}}
+  .hero-inner{
+    padding:20px 22px 22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(228,247,255,.74));
+  }
+  .hero-inner h1{font-size:clamp(1.8rem,5vw,2.9rem);font-weight:900;color:#0b4c8c;text-shadow:0 2px 0 #fff,0 6px 20px rgba(30,143,255,.35);line-height:1.05;}
+  .hero-inner h1 .omega{font-family:Georgia,serif;color:#1f9d3a;}
+  .hero-inner p{margin-top:10px;color:#2f5570;max-width:660px;line-height:1.55;font-size:.95rem;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .chip{
+    padding:6px 13px;border-radius:999px;font-size:.78rem;font-weight:700;
+    background:linear-gradient(180deg,#ffffff,#d2f0ff 60%,#a9ddff);
+    border:1px solid #9fd6ff;color:#0c4f90;
+    box-shadow:0 2px 0 #86c7f2, 0 4px 10px rgba(0,120,200,.18), inset 0 1px 0 #fff;
+  }
+
+  .float-widgets{position:fixed;right:16px;bottom:200px;z-index:40;display:flex;flex-direction:column;gap:10px;pointer-events:none;}
+  .float-win{
+    width:190px;pointer-events:auto;
+    background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(214,242,255,.9));
+    border:2px solid #fff;border-radius:14px;
+    box-shadow:0 10px 26px rgba(0,70,130,.3), inset 0 1px 0 #fff;
+    overflow:hidden;
+    animation:floatWin 6s ease-in-out infinite alternate;
+  }
+  .float-win:nth-child(2){animation-delay:-2s;}
+  .float-win:nth-child(3){animation-delay:-4s;}
+  @keyframes floatWin{from{transform:translateY(0);}to{transform:translateY(-8px);}}
+  .float-win .fw-head{
+    padding:6px 10px;font-size:.72rem;font-weight:900;color:#0b4c8c;
+    background:linear-gradient(180deg,#e6f7ff,#c2e9ff);
+    border-bottom:1px solid #fff;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .float-win .fw-head .dots{display:flex;gap:4px;}
+  .float-win .fw-head .dots i{width:7px;height:7px;border-radius:50%;display:block;}
+  .float-win .fw-head .dots i:nth-child(1){background:#ff6b6b;}
+  .float-win .fw-head .dots i:nth-child(2){background:#ffd94a;}
+  .float-win .fw-head .dots i:nth-child(3){background:#6fcf4a;}
+  .float-win .fw-body{padding:10px 12px;font-size:.76rem;color:#2f5570;line-height:1.45;}
+  .float-win .fw-body b{color:#0b4c8c;}
+
+  section{margin-top:22px;}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .sec-head .bar{width:9px;height:26px;border-radius:6px;background:linear-gradient(180deg,#d4ff8a,#4fc63a);box-shadow:0 0 14px rgba(111,207,74,.8), inset 0 1px 0 #fff;}
+  .sec-head h2{font-size:1.3rem;color:#0b4c8c;text-shadow:0 1px 0 #fff;}
+  .sec-sub{color:#3e6480;font-size:.88rem;margin:-6px 0 14px 19px;}
+
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
+  .card{
+    background:linear-gradient(160deg,rgba(215,255,245,.98) 0%,rgba(160,235,255,.92) 55%,rgba(130,225,190,.88) 100%);
+    border:2px solid #fff;border-radius:14px;padding:14px;
+    box-shadow:0 7px 20px rgba(0,90,160,.2), inset 0 1px 0 #fff;
+    transition:.18s;position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:42%;background:linear-gradient(180deg,rgba(255,255,255,.7),transparent);pointer-events:none;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,120,200,.35), inset 0 1px 0 #fff;border-color:#bfe6ff;}
+  .card .emoji{font-size:1.95rem;display:block;margin-bottom:8px;filter:drop-shadow(0 3px 5px rgba(0,80,140,.3));}
+  .card h3{font-size:1rem;color:#0b4c8c;margin-bottom:6px;}
+  .card p{font-size:.83rem;color:#2f5a72;line-height:1.45;margin-bottom:10px;}
+  .flavors{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+  .flavor{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#f4ffe6,#c8f59a);border:1px solid #a6e06a;color:#2e6b12;box-shadow:inset 0 1px 0 #fff;}
+  .price{font-size:1.1rem;font-weight:900;color:#0b5ed7;text-shadow:0 1px 0 #fff;}
+  .price small{font-size:.7rem;color:#5b7c96;font-weight:600;}
+  .order-btn{
+    margin-top:10px;width:100%;padding:8px 12px;border-radius:999px;cursor:pointer;
+    font-weight:800;font-size:.8rem;color:#fff;
+    background:linear-gradient(180deg,#8fe3ff,#1e8fff 60%,#0b5ed7);
+    border:1px solid #fff;
+    box-shadow:0 3px 0 #0a4aa8, 0 0 14px rgba(30,143,255,.45), inset 0 1px 0 rgba(255,255,255,.7);
+    transition:.12s;
+  }
+  .order-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .order-btn:active{transform:translateY(1px);box-shadow:0 0 0 #0a4aa8;}
+
+  .card-clickable{cursor:pointer;}
+  .card-clickable:hover .emoji{transform:scale(1.1);transition:.2s;}
+
+  .picker-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+  .picker-item{
+    padding:10px 14px;border-radius:12px;cursor:pointer;
+    background:linear-gradient(180deg,#fff,#e6f7ff);
+    border:1px solid #a9d8ff;
+    font-weight:700;color:#17466e;font-size:.86rem;
+    box-shadow:0 2px 0 #86c4ef, inset 0 1px 0 #fff;
+    transition:.12s;display:flex;align-items:center;justify-content:space-between;
+  }
+  .picker-item:hover{background:linear-gradient(180deg,#eaf8ff,#a9ddff);transform:translateY(-1px);}
+  .picker-item small{font-weight:600;color:#4c718d;}
+
+  .player-wrap{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:100;width:min(640px,calc(100% - 24px));}
+  .player{
+    position:relative;display:flex;align-items:center;gap:12px;padding:10px 14px 14px;
+    background:linear-gradient(180deg,#ffffff,#d5efff 55%,#b9e2ff);
+    border:2px solid #fff;border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,70,130,.38), inset 0 2px 0 #fff, inset 0 -3px 10px rgba(0,100,180,.18);
+  }
+  .player::before{content:"";position:absolute;left:10px;right:10px;top:4px;height:38%;border-radius:16px 16px 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,0));pointer-events:none;}
+  .cover{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fe0ff,#1e8fff 60%,#0b5ed7);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;box-shadow:0 0 0 3px #fff, 0 4px 12px rgba(0,80,150,.4);border:1px solid #9ed6ff;}
+  .cover.spin{animation:spin 7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .info{flex:1;min-width:0;}
+  .track{font-weight:800;font-size:.9rem;color:#0b4c8c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .artist{font-size:.73rem;color:#4c718d;}
+  .controls{display:flex;align-items:center;gap:6px;}
+  .pbtn{width:36px;height:36px;border-radius:50%;cursor:pointer;border:1px solid #8fc8f5;background:linear-gradient(180deg,#fff,#cfeaff);color:#0b5ed7;font-size:.95rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 #86c4ef, inset 0 1px 0 #fff;transition:.12s;}
+  .pbtn:hover{background:linear-gradient(180deg,#eaf8ff,#a9ddff);transform:translateY(-1px);}
+  .pbtn:active{transform:translateY(1px);box-shadow:0 0 0 #86c4ef;}
+  .pbtn.play{width:48px;height:48px;font-size:1.1rem;background:linear-gradient(180deg,#8fe3ff,#1e8fff 60%,#0b5ed7);color:#fff;border-color:#fff;box-shadow:0 3px 0 #0a4aa8, 0 0 20px rgba(30,143,255,.65), inset 0 2px 0 rgba(255,255,255,.75);}
+  .progress{position:absolute;left:14px;right:14px;bottom:6px;height:5px;border-radius:999px;background:linear-gradient(180deg,#a9cfe8,#e9f6ff);box-shadow:inset 0 1px 2px rgba(0,60,120,.35);overflow:hidden;}
+  .progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#6ed0ff,#1e8fff);box-shadow:0 0 8px rgba(30,143,255,.85);transition:width .1s linear;}
+  .volume{display:flex;align-items:center;gap:6px;margin-left:4px;}
+  .volume input[type=range]{width:70px;height:6px;border-radius:999px;appearance:none;background:linear-gradient(90deg,#6ed0ff,#1e8fff);box-shadow:inset 0 1px 2px rgba(0,60,120,.35);cursor:pointer;}
+  .volume input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9ed6ff 60%,#1e8fff);border:1px solid #fff;box-shadow:0 2px 6px rgba(0,80,150,.5);}
+  .volume input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9ed6ff 60%,#1e8fff);border:1px solid #fff;box-shadow:0 2px 6px rgba(0,80,150,.5);}
+  .volume .vol-ic{font-size:.9rem;color:#0b5ed7;}
+
+  footer{margin-top:26px;text-align:center;color:#1f4a2a;font-size:.83rem;text-shadow:0 1px 0 rgba(255,255,255,.7);padding:16px 10px;}
+
+  .modal-backdrop{position:fixed;inset:0;z-index:500;background:rgba(10,40,80,.35);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;}
+  .modal-backdrop.open{display:flex;}
+  .modal{width:min(440px,100%);background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(225,246,255,.95));border:2px solid #fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,60,120,.45), inset 0 2px 0 #fff;padding:22px;position:relative;max-height:90vh;overflow:auto;}
+  .modal h3{font-size:1.25rem;color:#0b4c8c;margin-bottom:4px;text-align:center;}
+  .modal .sub{text-align:center;color:#4c718d;font-size:.8rem;margin-bottom:14px;}
+  .modal .close{position:absolute;top:10px;right:12px;border:none;background:none;font-size:1.2rem;color:#0b5ed7;cursor:pointer;line-height:1;}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:.76rem;font-weight:700;color:#17466e;margin-bottom:4px;}
+  .field input, .field select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #a9d8ff;background:linear-gradient(180deg,#fff,#eef9ff);font-size:.88rem;color:#17324d;outline:none;box-shadow:inset 0 2px 4px rgba(0,80,140,.08);}
+  .field input:focus, .field select:focus{border-color:#1e8fff;box-shadow:0 0 0 3px rgba(30,143,255,.2), inset 0 2px 4px rgba(0,80,140,.08);}
+  .btn-primary{width:100%;padding:11px;border-radius:999px;cursor:pointer;font-weight:800;font-size:.92rem;color:#fff;background:linear-gradient(180deg,#8fe3ff,#1e8fff 60%,#0b5ed7);border:1px solid #fff;box-shadow:0 3px 0 #0a4aa8, 0 0 18px rgba(30,143,255,.5), inset 0 1px 0 rgba(255,255,255,.7);transition:.12s;margin-top:4px;}
+  .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .btn-primary:active{transform:translateY(1px);box-shadow:0 0 0 #0a4aa8;}
+  .switch-link{text-align:center;margin-top:12px;font-size:.8rem;color:#3e6480;}
+  .switch-link b{color:#0b5ed7;cursor:pointer;text-decoration:underline;}
+  .err{color:#d61e5c;font-size:.76rem;font-weight:700;text-align:center;margin-top:8px;min-height:1em;}
+
+  .avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 14px;}
+  .avatar-opt{aspect-ratio:1;border-radius:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;border:2px solid transparent;background:linear-gradient(180deg,#fff,#e6f7ff);box-shadow:0 3px 8px rgba(0,100,180,.15), inset 0 1px 0 #fff;transition:.15s;position:relative;}
+  .avatar-opt:hover{transform:translateY(-2px);}
+  .avatar-opt.selected{border-color:#1e8fff;box-shadow:0 0 0 3px rgba(30,143,255,.25), 0 4px 12px rgba(0,100,180,.25);}
+  .avatar-opt svg{width:72%;height:72%;}
+
+  .user-chip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;background:linear-gradient(180deg,#fff,#d2f0ff);border:1px solid #a9d8ff;cursor:pointer;box-shadow:0 2px 0 #86c4ef, inset 0 1px 0 #fff;font-weight:700;font-size:.83rem;color:#0b4c8c;}
+  .user-chip .mini-av{width:26px;height:26px;border-radius:50%;overflow:hidden;background:#e6f7ff;display:flex;align-items:center;justify-content:center;}
+  .user-chip .mini-av svg{width:100%;height:100%;}
+
+  .admin-tabs{display:flex;gap:8px;margin-bottom:14px;}
+  .admin-tab{padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.83rem;background:linear-gradient(180deg,#fff,#d2f0ff);border:1px solid #a9d8ff;color:#0b4c8c;box-shadow:0 2px 0 #86c4ef;}
+  .admin-tab.active{background:linear-gradient(180deg,#eaf8ff,#9fdcff);color:#063d7a;box-shadow:0 3px 0 #6bb6ea;}
+  .admin-list{display:flex;flex-direction:column;gap:10px;}
+  .admin-row{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(225,246,255,.8));border:2px solid #fff;border-radius:14px;padding:12px 14px;box-shadow:0 5px 14px rgba(0,90,160,.14), inset 0 1px 0 #fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap;cursor:pointer;}
+  .admin-row .av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#e6f7ff;flex-shrink:0;}
+  .admin-row .av svg{width:100%;height:100%;}
+  .admin-row .col{flex:1;min-width:160px;}
+  .admin-row .name{font-weight:800;color:#0b4c8c;font-size:.88rem;}
+  .admin-row .meta{font-size:.73rem;color:#4c718d;line-height:1.4;}
+  .admin-row .actions{display:flex;gap:6px;}
+  .mini-btn{padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.72rem;border:1px solid #a9d8ff;background:linear-gradient(180deg,#fff,#d2f0ff);color:#0b4c8c;box-shadow:0 2px 0 #86c4ef;}
+  .mini-btn:hover{filter:brightness(1.05);}
+  .mini-btn.danger{background:linear-gradient(180deg,#ffe0ea,#ffb3c8);border-color:#ff8fb0;color:#9c0b3a;box-shadow:0 2px 0 #e06b8a;}
+  .status-badge{font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px;}
+  .status-new{background:#e6f7ff;color:#0b5ed7;border:1px solid #9fd6ff;}
+  .status-done{background:#e6ffe0;color:#2e6b12;border:1px solid #a6e06a;}
+  .order-details{
+    margin-top:8px;padding:10px 12px;border-radius:10px;
+    background:linear-gradient(180deg,#f0fbff,#d6f2ff);
+    border:1px solid #9fd6ff;font-size:.78rem;color:#0b4c8c;
+    display:none;
+  }
+  .order-details.open{display:block;}
+  .order-details b{color:#0b5ed7;}
+
+  .builder-box{background:linear-gradient(180deg,rgba(215,255,245,.92),rgba(160,235,255,.82));border:2px solid #fff;border-radius:14px;padding:16px;box-shadow:0 7px 20px rgba(0,90,160,.16), inset 0 1px 0 #fff;}
+  .builder-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:flex-end;}
+  .builder-row .field{flex:1;min-width:140px;margin-bottom:0;}
+  .builder-result{margin-top:10px;padding:12px 14px;border-radius:12px;background:linear-gradient(180deg,#f0fbff,#cfeaff);border:1px solid #9fd6ff;font-weight:700;color:#0b4c8c;font-size:.88rem;}
+
+  .cart-bar{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:110;width:min(600px,calc(100% - 24px));background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(214,242,255,.95));border:2px solid #fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,70,130,.35), inset 0 2px 0 #fff;padding:12px 16px;display:none;align-items:center;gap:12px;flex-wrap:wrap;}
+  .cart-bar.open{display:flex;}
+  .cart-bar .cart-title{font-weight:900;color:#0b4c8c;font-size:.88rem;}
+  .cart-bar .cart-items{flex:1;min-width:140px;font-size:.78rem;color:#3e6480;line-height:1.4;}
+  .cart-bar .cart-total{font-weight:900;color:#0b5ed7;font-size:.98rem;}
+  .cart-bar .cart-actions{display:flex;gap:8px;}
+  .cart-bar .mini-btn{padding:8px 14px;font-size:.78rem;}
+
+  @media(max-width:900px){
+    .layout{flex-direction:column;padding-top:12px;align-items:center;}
+    .side-nav{
+      width:100%;max-width:900px;position:static;
+      flex-direction:row;flex-wrap:wrap;gap:6px;
+      padding:10px;
+    }
+    .side-nav .sn-title{display:none;}
+    .side-nav a{padding:7px 12px;font-size:.8rem;}
+    .wrap{width:100%;}
+  }
+  @media(max-width:720px){
+    .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:6px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(215,242,255,.98));border-bottom:1px solid #fff;box-shadow:0 8px 22px rgba(0,80,140,.28);display:none;}
+    .nav-links.open{display:flex;}
+    .burger{display:block;}
+    .hero-banner{height:170px;}
+    .player .controls .pbtn:not(.play){display:none;}
+    .toast-stack{top:70px;right:10px;left:10px;max-width:none;}
+    .toast{font-size:.76rem;}
+    .cart-bar{bottom:88px;}
+    .float-widgets{display:none;}
+    .volume input[type=range]{width:50px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="aero-sky" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="grass-strip"></div>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="logo">Atm<span class="omega">Ω</span>s</div>
+    <button class="burger" id="burger">☰</button>
+    <div class="nav-right">
+      <ul class="nav-links" id="menu">
+        <li id="navAuth"><a id="openAuth">Войти</a></li>
+        <li id="navRegister"><a id="openRegister">Зарегистрироваться</a></li>
+        <li id="navProfile" style="display:none"><div class="user-chip" id="userChip"><span class="mini-av" id="miniAv"></span><span id="userName"></span></div></li>
+        <li id="navLogout" style="display:none"><button class="logout-btn" id="logoutBtn">Выйти</button></li>
+        <li id="navAdmin" style="display:none"><a href="#admin">Админка</a></li>
+        <li><button class="theme-btn" id="themeBtn" title="Сменить тему">🌙</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<div class="float-widgets" aria-hidden="true">
+  <div class="float-win">
+    <div class="fw-head"><span>🌤 Aero Weather</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="fw-body"><b>+22°C</b>, ясно<br>Влажность 48%<br>Вайб: идеальный 🫧</div>
+  </div>
+  <div class="float-win">
+    <div class="fw-head"><span>💡 Aero Tip</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="fw-body">Нажми на пузырь — он лопнет. Чем больше лопаешь, тем больше атмосферы ✨</div>
+  </div>
+  <div class="float-win">
+    <div class="fw-head"><span>🎧 Now Playing</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="fw-body">A-duration —<br><b>Fresh Waters</b><br>Frutiger Aero Vibes</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="side-nav">
+    <div class="sn-title">Разделы</div>
+    <a href="#home" class="active">Главная</a>
+    <a href="#flavors">Аромки</a>
+    <a href="#energy">Энергетики</a>
+    <a href="#devices">Устройства</a>
+    <a href="#builder">Конструктор</a>
+    <a href="#drinks">Лимонады</a>
+    <a href="#services">Услуги</a>
+  </aside>
+
+  <div class="wrap">
+
+    <div class="win hero-win" id="home">
+      <div class="win-head">
+        <span>Atm<span style="font-family:Georgia,serif;color:#1f9d3a">Ω</span>s — Vape Shop</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="hero-banner">
+        <div class="sun2"></div>
+        <div class="city2"></div>
+        <div class="wave"></div>
+        <div class="drop d1"></div>
+        <div class="drop d2"></div>
+        <div class="drop d3"></div>
+        <div class="drop d4"></div>
+      </div>
+      <div class="hero-inner">
+        <h1>Atm<span class="omega">Ω</span>s</h1>
+        <p>Вейп-шоп с атмосферой Y2K. Аромки, энергетики, устройства Xros, конструктор жижи и лимонадов, а также A-duration в плеере.</p>
+        <div class="chips">
+          <span class="chip">🫧 Премиум аромки</span>
+          <span class="chip">⚡ Энергетики</span>
+          <span class="chip">📱 Xros</span>
+          <span class="chip">🧪 Конструктор</span>
+          <span class="chip">🛒 Корзина</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="win" id="flavors">
+      <div class="win-head">
+        <span>Аромки для жижи</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="win-body">
+        <p class="sec-sub" style="margin-left:0">Выбери бренд и вкус — нажми на карточку.</p>
+        <div class="grid" id="flavorGrid"></div>
+      </div>
+    </div>
+
+    <div class="win" id="energy">
+      <div class="win-head">
+        <span>Энергетики</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="win-body">
+        <p class="sec-sub" style="margin-left:0">HQD, Red Bull, Burn, Adrenalin, Monster, Tornado, Flash — нажми и выбери вкус.</p>
+        <div class="grid" id="energyGrid"></div>
+      </div>
+    </div>
+
+    <div class="win" id="devices">
+      <div class="win-head">
+        <span>Устройства Xros</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="win-body">
+        <p class="sec-sub" style="margin-left:0">Нажми на устройство и выбери цвет.</p>
+        <div class="grid" id="deviceGrid"></div>
+      </div>
+    </div>
+
+    <div class="win" id="builder">
+      <div class="win-head">
+        <span>Конструктор жижи</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="win-body">
+        <p class="sec-sub" style="margin-left:0">Собери свой микс из брендовых аромок.</p>
+        <div class="builder-box">
+          <div class="builder-row">
+            <div class="field"><label>Бренд аромки</label><select id="buildBrand"></select></div>
+            <div class="field"><label>Вкус</label><select id="buildFlavor"></select></div>
+            <div class="field"><label>Крепость</label>
+              <select id="buildStrength">
+                <option value="0">0 мг (без никотина)</option>
+                <option value="20">20 мг</option>
+                <option value="40">40 мг</option>
+                <option value="60">60 мг</option>
+              </select>
+            </div>
+            <div class="field"><label>Объём</label>
+              <select id="buildVolume">
+                <option value="30">30 мл</option>
+                <option value="60">60 мл</option>
+                <option value="100">100 мл</option>
+              </select>
+            </div>
+          </div>
+          <div class="builder-result" id="buildResult">Выбери бренд и вкус</div>
+          <button class="order-btn" id="orderBuilder" style="margin-top:12px">В корзину</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="win" id="drinks">
+      <div class="win-head">
+        <span>Лимонады и кофе</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="win-body">
+        <p class="sec-sub" style="margin-left:0">Собери свой напиток: выбери основу и сиропы.</p>
+        <div class="builder-box">
+          <div class="builder-row">
+            <div class="field"><label>Основа</label>
+              <select id="drinkBase">
+                <option value="limonad">Лимонад</option>
+                <option value="coffee">Кофе</option>
+              </select>
+            </div>
+            <div class="field"><label>Сироп 1</label><select id="drinkSyrup1"></select></div>
+            <div class="field"><label>Сироп 2</label><select id="drinkSyrup2"></select></div>
+            <div class="field"><label>Сироп 3</label><select id="drinkSyrup3"></select></div>
+          </div>
+          <div class="builder-result" id="drinkResult">Выбери основу и сиропы</div>
+          <button class="order-btn" id="orderDrink" style="margin-top:12px">В корзину</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="win" id="services">
+      <div class="win-head">
+        <span>Услуги</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="win-body">
+        <p class="sec-sub" style="margin-left:0">Обслуживание девайсов и освежение в одном месте.</p>
+        <div class="grid" id="serviceGrid"></div>
+      </div>
+    </div>
+
+    <div class="win" id="admin" style="display:none">
+      <div class="win-head">
+        <span>Админка</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="win-body">
+        <p class="sec-sub" style="margin-left:0">Только для владельца. Нажми на заказ, чтобы увидеть состав.</p>
+        <div class="admin-tabs">
+          <div class="admin-tab active" data-tab="orders">Заказы</div>
+          <div class="admin-tab" data-tab="users">Пользователи</div>
+        </div>
+        <div id="adminOrders" class="admin-list"></div>
+        <div id="adminUsers" class="admin-list" style="display:none"></div>
+      </div>
+    </div>
+
+    <footer>
+      <div>Atm<span style="font-family:Georgia,serif;color:#1f9d3a">Ω</span>s — вейп-шоп с атмосферой. © 2026</div>
+    </footer>
+  </div>
+</div>
+
+<div class="cart-bar" id="cartBar">
+  <div class="cart-title">🛒 Корзина</div>
+  <div class="cart-items" id="cartItems">Пусто</div>
+  <div class="cart-total" id="cartTotal">0 ₽</div>
+  <div class="cart-actions">
+    <button class="mini-btn" id="cartClear">Очистить</button>
+    <button class="mini-btn" id="cartCheckout">Оформить</button>
+  </div>
+</div>
+
+<div class="player-wrap">
+  <div class="player">
+    <div class="cover" id="cover">🎵</div>
+    <div class="info">
+      <div class="track" id="trackName">Fresh Waters</div>
+      <div class="artist" id="artistName">A-duration</div>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="prev" title="Назад">⏮</button>
+      <button class="pbtn play" id="play" title="Play">▶</button>
+      <button class="pbtn" id="next" title="Вперёд">⏭</button>
+    </div>
+    <div class="volume">
+      <span class="vol-ic">🔊</span>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5">
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+  </div>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<div class="modal-backdrop" id="authModal">
+  <div class="modal">
+    <button class="close" id="closeAuth">✕</button>
+    <h3 id="authTitle">Вход</h3>
+    <p class="sub" id="authSub">Войди в свой аккаунт AtmΩs</p>
+    <div id="loginForm">
+      <div class="field"><label>Почта</label><input id="loginEmail" type="email" placeholder="you@mail.ru"></div>
+      <div class="field"><label>Пароль</label><input id="loginPass" type="password" placeholder="••••••••"></div>
+      <button class="btn-primary" id="doLogin">Войти</button>
+      <div class="switch-link">Нет аккаунта? <b id="toRegister">Зарегистрироваться</b></div>
+      <div class="err" id="loginErr"></div>
+    </div>
+    <div id="registerForm" style="display:none">
+      <div class="field"><label>Почта</label><input id="regEmail" type="email" placeholder="you@mail.ru"></div>
+      <div class="field"><label>Телефон</label><input id="regPhone" type="tel" placeholder="+7 900 000-00-00"></div>
+      <div class="field"><label>Ник</label><input id="regNick" type="text" placeholder="Придумай ник"></div>
+      <div class="field"><label>Пароль</label><input id="regPass" type="password" placeholder="Минимум 6 символов"></div>
+      <div class="field"><label>Аватарка</label></div>
+      <div class="avatar-grid" id="avatarGrid"></div>
+      <button class="btn-primary" id="doRegister">Создать аккаунт</button>
+      <div class="switch-link">Уже есть аккаунт? <b id="toLogin">Войти</b></div>
+      <div class="err" id="regErr"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="pickerModal">
+  <div class="modal">
+    <button class="close" id="closePicker">✕</button>
+    <h3 id="pickerTitle">Выбор</h3>
+    <p class="sub" id="pickerSub">Выбери вариант</p>
+    <div class="picker-list" id="pickerList"></div>
+  </div>
+</div>
+
+<script>
+/* ============ ТЕМА ============ */
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(){
+  const dark = localStorage.getItem('atmos_theme') === 'dark';
+  document.body.classList.toggle('dark', dark);
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+}
+themeBtn.addEventListener('click', () => {
+  const dark = !document.body.classList.contains('dark');
+  localStorage.setItem('atmos_theme', dark ? 'dark' : 'light');
+  applyTheme();
+});
+applyTheme();
+
+/* ============ ДАННЫЕ ============ */
+const STORAGE_USERS = 'atmos_users_v1';
+const STORAGE_ORDERS = 'atmos_orders_v1';
+const STORAGE_SESSION = 'atmos_session_v1';
+const STORAGE_CART = 'atmos_cart_v1';
+const ADMIN_EMAIL = 'admin@atmos.ru';
+const ADMIN_PASS = 'AtmosOmega2026!';
+
+const AVATARS = [
+  { id:'blue',   c1:'#8fe3ff', c2:'#1e8fff', c3:'#0b5ed7' },
+  { id:'pink',   c1:'#ffb3e6', c2:'#ff5cc8', c3:'#c2189a' },
+  { id:'green',  c1:'#c9f77a', c2:'#6fcf4a', c3:'#3ea832' },
+  { id:'yellow', c1:'#fff3a8', c2:'#ffd94a', c3:'#d6a000' },
+  { id:'purple', c1:'#e0c2ff', c2:'#b06bff', c3:'#7a1ed6' },
+  { id:'teal',   c1:'#b6fff2', c2:'#4fd6c4', c3:'#0b9c8f' },
+  { id:'orange', c1:'#ffd6b3', c2:'#ff9a4a', c3:'#d66b1e' },
+  { id:'mint',   c1:'#d6ffd6', c2:'#8fe0a0', c3:'#3ea86b' }
+];
+
+function avatarSVG(id){
+  const a = AVATARS.find(x => x.id === id) || AVATARS[0];
+  return `
+  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="g_${a.id}" cx="35%" cy="30%" r="75%">
+        <stop offset="0%" stop-color="${a.c1}"/>
+        <stop offset="55%" stop-color="${a.c2}"/>
+        <stop offset="100%" stop-color="${a.c3}"/>
+      </radialGradient>
+      <linearGradient id="h_${a.id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M32 6c11 0 20 9 20 20 0 8-4 13-9 17l-2 12c0 2-2 3-4 3h-10c-2 0-4-1-4-3l-2-12c-5-4-9-9-9-17C12 15 21 6 32 6z" fill="url(#g_${a.id})" stroke="#fff" stroke-width="2"/>
+    <ellipse cx="24" cy="20" rx="8" ry="5" fill="url(#h_${a.id})" opacity=".9"/>
+    <circle cx="25" cy="29" r="3.2" fill="#0b2a4a"/>
+    <circle cx="39" cy="29" r="3.2" fill="#0b2a4a"/>
+    <circle cx="26" cy="28" r="1" fill="#fff"/>
+    <circle cx="40" cy="28" r="1" fill="#fff"/>
+    <path d="M25 37c2 3 5 4 7 4s5-1 7-4" fill="none" stroke="#0b2a4a" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="11" cy="38" rx="4" ry="5" fill="${a.c2}" stroke="#fff" stroke-width="1.5"/>
+    <ellipse cx="53" cy="38" rx="4" ry="5" fill="${a.c2}" stroke="#fff" stroke-width="1.5"/>
+  </svg>`;
+}
+
+function deviceSVG(variant){
+  const v = variant || '5';
+  const body = {
+    '5':      `<rect x="18" y="6" width="28" height="52" rx="8" fill="url(#dg)" stroke="#fff" stroke-width="2"/><rect x="22" y="14" width="20" height="10" rx="3" fill="#0b4c2a" opacity=".85"/><circle cx="32" cy="42" r="5" fill="#0b4c2a" opacity=".75"/><rect x="28" y="8" width="8" height="3" rx="1.5" fill="#fff" opacity=".9"/>`,
+    '5mini':  `<rect x="20" y="12" width="24" height="44" rx="7" fill="url(#dg)" stroke="#fff" stroke-width="2"/><rect x="24" y="18" width="16" height="8" rx="2.5" fill="#0b4c2a" opacity=".85"/><circle cx="32" cy="40" r="4" fill="#0b4c2a" opacity=".75"/>`,
+    '6':      `<rect x="17" y="4" width="30" height="56" rx="9" fill="url(#dg)" stroke="#fff" stroke-width="2"/><rect x="21" y="12" width="22" height="12" rx="3.5" fill="#0b4c2a" opacity=".85"/><circle cx="32" cy="44" r="6" fill="#0b4c2a" opacity=".75"/><rect x="27" y="6" width="10" height="3" rx="1.5" fill="#fff" opacity=".9"/>`,
+    '6mini':  `<rect x="20" y="10" width="24" height="46" rx="7" fill="url(#dg)" stroke="#fff" stroke-width="2"/><rect x="24" y="16" width="16" height="9" rx="2.5" fill="#0b4c2a" opacity=".85"/><circle cx="32" cy="42" r="4.5" fill="#0b4c2a" opacity=".75"/>`,
+    'pro':    `<rect x="16" y="4" width="32" height="56" rx="10" fill="url(#dg)" stroke="#fff" stroke-width="2"/><rect x="20" y="12" width="24" height="14" rx="4" fill="#0b4c2a" opacity=".85"/><circle cx="32" cy="46" r="6.5" fill="#0b4c2a" opacity=".75"/><rect x="26" y="6" width="12" height="3" rx="1.5" fill="#fff" opacity=".9"/>`,
+    'pro2':   `<rect x="15" y="3" width="34" height="58" rx="11" fill="url(#dg)" stroke="#fff" stroke-width="2"/><rect x="19" y="11" width="26" height="15" rx="4.5" fill="#0b4c2a" opacity=".85"/><circle cx="32" cy="47" r="7" fill="#0b4c2a" opacity=".75"/><rect x="25" y="5" width="14" height="3" rx="1.5" fill="#fff" opacity=".9"/>`
+  }[v] || '';
+  return `<svg class="device-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#d6f7ff"/>
+        <stop offset="45%" stop-color="#8fe3ff"/>
+        <stop offset="100%" stop-color="#4fc6ff"/>
+      </linearGradient>
+      <linearGradient id="dgg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#d9ff8a"/>
+        <stop offset="100%" stop-color="#7ad61e"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#dgg)" opacity=".12"/>
+    ${body}
+  </svg>`;
+}
+
+function loadUsers(){ try { return JSON.parse(localStorage.getItem(STORAGE_USERS)) || []; } catch(e){ return []; } }
+function saveUsers(u){ localStorage.setItem(STORAGE_USERS, JSON.stringify(u)); }
+function loadOrders(){ try { return JSON.parse(localStorage.getItem(STORAGE_ORDERS)) || []; } catch(e){ return []; } }
+function saveOrders(o){ localStorage.setItem(STORAGE_ORDERS, JSON.stringify(o)); }
+function loadCart(){ try { return JSON.parse(localStorage.getItem(STORAGE_CART)) || []; } catch(e){ return []; } }
+function saveCart(c){ localStorage.setItem(STORAGE_CART, JSON.stringify(c)); }
+function cartSum(){ return loadCart().reduce((s, i) => s + i.price * i.qty, 0); }
+
+(function ensureAdmin(){
+  const users = loadUsers();
+  if (!users.find(u => u.email === ADMIN_EMAIL)) {
+    users.push({
+      email: ADMIN_EMAIL, phone: '—', nick: 'AtmΩs Admin', pass: ADMIN_PASS,
+      avatar: 'blue', role: 'admin', created: Date.now()
+    });
+    saveUsers(users);
+  }
+})();
+
+function getSession(){ try { return JSON.parse(localStorage.getItem(STORAGE_SESSION)); } catch(e){ return null; } }
+function setSession(s){ localStorage.setItem(STORAGE_SESSION, JSON.stringify(s)); }
+function clearSession(){ localStorage.removeItem(STORAGE_SESSION); }
+function currentUser(){
+  const s = getSession();
+  if (!s) return null;
+  return loadUsers().find(u => u.email === s.email) || null;
+}
+
+/* ============ КАТАЛОГ ============ */
+const BRANDS = {
+  Brusko: [
+    { f:'Клубника-киви', e:'🍓' }, { f:'Манго-маракуйя', e:'🥭' }, { f:'Черная смородина', e:'🫐' },
+    { f:'Арбуз-мята', e:'🍉' }, { f:'Персик-маракуйя', e:'🍑' }, { f:'Голубика', e:'🫐' },
+    { f:'Вишня-кола', e:'🍒' }, { f:'Ананас-кокос', e:'🍍' }, { f:'Малина-лимон', e:'🍋' },
+    { f:'Тропический микс', e:'🌴' }
+  ],
+  Roswell: [
+    { f:'Яблоко-карамель', e:'🍎' }, { f:'Вишня-миндаль', e:'🍒' }, { f:'Клубника-банан', e:'🍌' },
+    { f:'Груша-мед', e:'🍐' }, { f:'Малина-лайм', e:'🍋' }, { f:'Черника-мята', e:'🫐' },
+    { f:'Апельсин-шоколад', e:'🍊' }, { f:'Киви-лайм', e:'🥝' }, { f:'Гранат-малина', e:'🍓' },
+    { f:'Кокос-ром', e:'🥥' }
+  ],
+  Blur: [
+    { f:'Ледяная вишня', e:'🍒' }, { f:'Мятный лёд', e:'🧊' }, { f:'Кислый лимон', e:'🍋' },
+    { f:'Черный виноград', e:'🍇' }, { f:'Дыня-арбуз', e:'🍈' }, { f:'Клубничный лёд', e:'🍓' },
+    { f:'Манго-лайм', e:'🥭' }, { f:'Голубая малина', e:'🫐' }, { f:'Яблочный лёд', e:'🍏' },
+    { f:'Тропический лёд', e:'🧊' }
+  ],
+  Duall: [
+    { f:'Ваниль-карамель', e:'🍮' }, { f:'Шоколад-мята', e:'🍫' }, { f:'Кофе-орех', e:'☕' },
+    { f:'Крем-брюле', e:'🍮' }, { f:'Ирис-сливки', e:'🍬' }, { f:'Печенье-ваниль', e:'🍪' },
+    { f:'Карамельное яблоко', e:'🍎' }, { f:'Мед-лимон', e:'🍯' }, { f:'Тирамису', e:'🍰' },
+    { f:'Пряная тыква', e:'🎃' }
+  ],
+  CHROME: [
+    { f:'Неон-мята', e:'🌿' }, { f:'Розовый лимонад', e:'🌸' }, { f:'Фиолетовый виноград', e:'🍇' },
+    { f:'Синяя лагуна', e:'🌊' }, { f:'Кислый арбуз', e:'🍉' }, { f:'Малиновый щербет', e:'🍧' },
+    { f:'Цитрусовый бум', e:'🍊' }, { f:'Ледяной персик', e:'🍑' }, { f:'Ежевика-лёд', e:'🫐' },
+    { f:'Мятный мохито', e:'🍃' }
+  ]
+};
+
+const ENERGY_BRANDS = [
+  { brand:'HQD',       emoji:'⚡', flavors:['Манго','Клубника','Черника','Цитрус','Арбуз'] },
+  { brand:'Red Bull',  emoji:'🐂', flavors:['Классика','Zero','Арбуз','Манго','Кокос'] },
+  { brand:'Burn',      emoji:'🔥', flavors:['Original','Mango','Berry','Citrus','Apple'] },
+  { brand:'Adrenalin', emoji:'🚀', flavors:['Классика','Рэш','Вишня','Цитрус','Яблоко'] },
+  { brand:'Monster',   emoji:'👹', flavors:['Original','Ultra','Mango Loco','Pipeline','Zero'] },
+  { brand:'Tornado',   emoji:'🌪️', flavors:['Original','Blue','Berry','Mango','Citrus'] },
+  { brand:'Flash',     emoji:'⚡', flavors:['Energy','Mango','Berry','Citrus','Apple'] }
+];
+
+const DEVICES = [
+  { name:'Xros 5',      icon:'5',      price:2490, colors:['Черный','Серебристый','Синий','Красный','Зеленый'] },
+  { name:'Xros 5 Mini', icon:'5mini',  price:2190, colors:['Черный','Серебристый','Розовый','Голубой'] },
+  { name:'Xros 6',      icon:'6',      price:2790, colors:['Черный','Серебристый','Синий','Фиолетовый','Зеленый'] },
+  { name:'Xros 6 Mini', icon:'6mini',  price:2390, colors:['Черный','Серебристый','Розовый','Зеленый'] },
+  { name:'Xros Pro',    icon:'pro',    price:3290, colors:['Черный','Серебристый','Синий','Красный'] },
+  { name:'Xros Pro 2',  icon:'pro2',   price:3690, colors:['Черный','Серебристый','Синий','Фиолетовый','Золотой'] }
+];
+
+const SYRUPS = ['Ваниль','Карамель','Мята','Лаванда','Кокос','Малина','Лимон','Апельсин','Шоколад','Имбирь','Маракуйя','Банан'];
+const BASE_PRICES = { limonad: 150, coffee: 180 };
+const SYRUP_PRICE = 20;
+
+const SERVICES = [
+  { emoji:'🔧', name:'Замена ваты', desc:'Полная переборка, чистка койла и новая вата.', price:300, unit:'/ 15 мин' },
+  { emoji:'🧴', name:'Замена койла', desc:'Установка новой спирали под твой сетап.', price:450, unit:'/ 20 мин' },
+  { emoji:'🍋', name:'Лимонады', desc:'Домашние лимонады: цитрус, мохито, ягодный микс.', price:150, unit:'/ 300 мл' },
+  { emoji:'💧', name:'Заправка жижи', desc:'Поможем заправить и подобрать крепость.', price:100, unit:'/ 5 мин' },
+  { emoji:'🧼', name:'Чистка девайса', desc:'Ультразвуковая чистка, удаление нагара и запахов.', price:350, unit:'/ 20 мин' },
+  { emoji:'🎧', name:'Атмосфера', desc:'Приходи, слушай музыку, пей лимонад и выбирай аромки.', price:0, unit:'/ всегда' }
+];
+
+/* ============ КОРЗИНА ============ */
+function addToCart(type, item, price){
+  const u = currentUser();
+  if (!u) { openAuth('login'); showToast('Сначала войди в аккаунт', '🔐'); return; }
+  const cart = loadCart();
+  const found = cart.find(c => c.type === type && c.item === item && c.price === price);
+  if (found) found.qty++;
+  else cart.push({ type, item, price, qty: 1 });
+  saveCart(cart);
+  updateCartUI();
+  showToast('Добавлено в корзину: ' + item, '🛒');
+}
+
+function updateCartUI(){
+  const bar = document.getElementById('cartBar');
+  const itemsEl = document.getElementById('cartItems');
+  const totalEl = document.getElementById('cartTotal');
+  const cart = loadCart();
+  if (!cart.length) { bar.classList.remove('open'); return; }
+  bar.classList.add('open');
+  itemsEl.innerHTML = cart.map(c => `${c.item} ×${c.qty}`).join(' • ');
+  totalEl.textContent = cartSum() + ' ₽';
+}
+
+document.getElementById('cartClear').addEventListener('click', () => {
+  saveCart([]); updateCartUI(); showToast('Корзина очищена', '🗑️');
+});
+document.getElementById('cartCheckout').addEventListener('click', () => {
+  const u = currentUser();
+  if (!u) { openAuth('login'); return; }
+  const cart = loadCart();
+  if (!cart.length) { showToast('Корзина пуста', '🛒'); return; }
+  const orders = loadOrders();
+  orders.unshift({
+    id: Date.now() + Math.floor(Math.random()*1000),
+    email: u.email, nick: u.nick, avatar: u.avatar,
+    type: 'Корзина',
+    item: cart.map(c => `${c.item} ×${c.qty}`).join('; '),
+    price: cartSum(),
+    status: 'new', created: Date.now(),
+    details: cart.map(c => `${c.item} ×${c.qty} — ${c.price} ₽`)
+  });
+  saveOrders(orders);
+  saveCart([]); updateCartUI();
+  showToast('Заказ оформлен!', '✅');
+  if (u.role === 'admin') renderAdmin();
+});
+
+/* ============ АВТОРИЗАЦИЯ ============ */
+const authModal = document.getElementById('authModal');
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+const authTitle = document.getElementById('authTitle');
+const authSub = document.getElementById('authSub');
+const avatarGrid = document.getElementById('avatarGrid');
+let selectedAvatar = 'blue';
+
+function openAuth(mode){ authModal.classList.add('open'); if (mode === 'register') showRegister(); else showLogin(); }
+function closeAuth(){ authModal.classList.remove('open'); }
+function showLogin(){
+  loginForm.style.display = 'block'; registerForm.style.display = 'none';
+  authTitle.textContent = 'Вход'; authSub.textContent = 'Войди в свой аккаунт AtmΩs';
+  document.getElementById('loginErr').textContent = '';
+}
+function showRegister(){
+  loginForm.style.display = 'none'; registerForm.style.display = 'block';
+  authTitle.textContent = 'Регистрация'; authSub.textContent = 'Создай аккаунт AtmΩs';
+  document.getElementById('regErr').textContent = '';
+  renderAvatarGrid();
+}
+function renderAvatarGrid(){
+  avatarGrid.innerHTML = '';
+  AVATARS.forEach(a => {
+    const div = document.createElement('div');
+    div.className = 'avatar-opt' + (a.id === selectedAvatar ? ' selected' : '');
+    div.innerHTML = avatarSVG(a.id);
+    div.addEventListener('click', () => { selectedAvatar = a.id; renderAvatarGrid(); });
+    avatarGrid.appendChild(div);
+  });
+}
+
+document.getElementById('openAuth').addEventListener('click', e => { e.preventDefault(); openAuth('login'); });
+document.getElementById('openRegister').addEventListener('click', e => { e.preventDefault(); openAuth('register'); });
+document.getElementById('closeAuth').addEventListener('click', closeAuth);
+document.getElementById('toRegister').addEventListener('click', showRegister);
+document.getElementById('toLogin').addEventListener('click', showLogin);
+authModal.addEventListener('click', e => { if (e.target === authModal) closeAuth(); });
+
+document.getElementById('doLogin').addEventListener('click', () => {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  err.textContent = '';
+  if (!email || !pass) { err.textContent = 'Заполни почту и пароль'; return; }
+  const users = loadUsers();
+  const user = users.find(u => u.email === email);
+  if (!user || user.pass !== pass) { err.textContent = 'Неверная почта или пароль'; return; }
+  setSession({ email: user.email });
+  updateAuthUI(); closeAuth();
+  showToast('С возвращением, ' + user.nick + '!', '👋');
+});
+
+document.getElementById('doRegister').addEventListener('click', () => {
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const phone = document.getElementById('regPhone').value.trim();
+  const nick = document.getElementById('regNick').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const err = document.getElementById('regErr');
+  err.textContent = '';
+  if (!email || !phone || !nick || !pass) { err.textContent = 'Заполни все поля'; return; }
+  if (pass.length < 6) { err.textContent = 'Пароль минимум 6 символов'; return; }
+  const users = loadUsers();
+  if (users.find(u => u.email === email)) { err.textContent = 'Такая почта уже зарегистрирована'; return; }
+  if (users.find(u => u.nick.toLowerCase() === nick.toLowerCase())) { err.textContent = 'Ник уже занят'; return; }
+  users.push({ email, phone, nick, pass, avatar: selectedAvatar, role: 'user', created: Date.now() });
+  saveUsers(users);
+  setSession({ email });
+  updateAuthUI(); closeAuth();
+  showToast('Аккаунт создан! Добро пожаловать, ' + nick, '🎉');
+});
+
+function updateAuthUI(){
+  const u = currentUser();
+  const navAuth = document.getElementById('navAuth');
+  const navRegister = document.getElementById('navRegister');
+  const navProfile = document.getElementById('navProfile');
+  const navLogout = document.getElementById('navLogout');
+  const navAdmin = document.getElementById('navAdmin');
+  const adminSection = document.getElementById('admin');
+  if (u) {
+    navAuth.style.display = 'none';
+    navRegister.style.display = 'none';
+    navProfile.style.display = 'block';
+    navLogout.style.display = 'block';
+    document.getElementById('miniAv').innerHTML = avatarSVG(u.avatar);
+    document.getElementById('userName').textContent = u.nick;
+    if (u.role === 'admin') {
+      navAdmin.style.display = 'block';
+      adminSection.style.display = 'block';
+      renderAdmin();
+    } else {
+      navAdmin.style.display = 'none';
+      adminSection.style.display = 'none';
+    }
+  } else {
+    navAuth.style.display = 'block';
+    navRegister.style.display = 'block';
+    navProfile.style.display = 'none';
+    navLogout.style.display = 'none';
+    navAdmin.style.display = 'none';
+    adminSection.style.display = 'none';
+  }
+  updateCartUI();
+}
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  const u = currentUser();
+  if (!u) return;
+  if (confirm('Выйти из аккаунта ' + u.nick + '?')) {
+    clearSession(); updateAuthUI(); showToast('Вы вышли из аккаунта', '👋');
+  }
+});
+document.getElementById('userChip').addEventListener('click', () => {
+  const u = currentUser(); if (!u) return;
+  if (confirm('Выйти из аккаунта ' + u.nick + '?')) {
+    clearSession(); updateAuthUI(); showToast('Вы вышли из аккаунта', '👋');
+  }
+});
+
+/* ============ МОДАЛКА ВЫБОРА ============ */
+const pickerModal = document.getElementById('pickerModal');
+const pickerTitle = document.getElementById('pickerTitle');
+const pickerSub = document.getElementById('pickerSub');
+const pickerList = document.getElementById('pickerList');
+
+function openPicker(title, sub, options, onPick){
+  pickerTitle.textContent = title;
+  pickerSub.textContent = sub;
+  pickerList.innerHTML = '';
+  options.forEach(opt => {
+    const div = document.createElement('div');
+    div.className = 'picker-item';
+    div.innerHTML = `<span>${opt.emoji ? opt.emoji + ' ' : ''}${opt.label}</span>${opt.note ? `<small>${opt.note}</small>` : ''}`;
+    div.addEventListener('click', () => {
+      pickerModal.classList.remove('open');
+      onPick(opt.value);
+    });
+    pickerList.appendChild(div);
+  });
+  pickerModal.classList.add('open');
+}
+document.getElementById('closePicker').addEventListener('click', () => pickerModal.classList.remove('open'));
+pickerModal.addEventListener('click', e => { if (e.target === pickerModal) pickerModal.classList.remove('open'); });
+
+/* ============ РЕНДЕР КАТАЛОГОВ ============ */
+function renderFlavors(){
+  const fg = document.getElementById('flavorGrid');
+  fg.innerHTML = Object.keys(BRANDS).map(brand => {
+    const first = BRANDS[brand][0];
+    return `
+    <div class="card card-clickable" data-brand="${brand}">
+      <span class="emoji">${first.e}</span>
+      <h3>${brand}</h3>
+      <p>Аромка для жижи. 10 вкусов на выбор.</p>
+      <div class="flavors"><span class="flavor">10 вкусов</span><span class="flavor">выбор</span></div>
+      <div class="price">от 350 ₽ <small>/ 30 мл</small></div>
+    </div>`;
+  }).join('');
+  fg.querySelectorAll('[data-brand]').forEach(card => {
+    card.addEventListener('click', () => {
+      const brand = card.dataset.brand;
+      const opts = BRANDS[brand].map(x => ({ label: x.f, value: x.f, emoji: x.e, note: '350 ₽' }));
+      openPicker(brand, 'Выбери вкус аромки', opts, (flavor) => {
+        addToCart('Аромка', brand + ' — ' + flavor, 350);
+      });
+    });
+  });
+}
+
+function renderEnergy(){
+  const eg = document.getElementById('energyGrid');
+  eg.innerHTML = ENERGY_BRANDS.map((b, i) => `
+    <div class="card card-clickable" data-energy="${i}">
+      <span class="emoji">${b.emoji}</span>
+      <h3>${b.brand}</h3>
+      <p>Энергетик. ${b.flavors.length} вкусов на выбор.</p>
+      <div class="flavors">${b.flavors.slice(0,3).map(f => `<span class="flavor">${f}</span>`).join('')}${b.flavors.length > 3 ? `<span class="flavor">+${b.flavors.length-3}</span>` : ''}</div>
+      <div class="price">180 ₽ <small>/ 450 мл</small></div>
+    </div>
+  `).join('');
+  eg.querySelectorAll('[data-energy]').forEach(card => {
+    card.addEventListener('click', () => {
+      const b = ENERGY_BRANDS[+card.dataset.energy];
+      const opts = b.flavors.map(f => ({ label: f, value: f, note: '180 ₽' }));
+      openPicker(b.brand, 'Выбери вкус энергетика', opts, (flavor) => {
+        addToCart('Энергетик', b.brand + ' — ' + flavor, 180);
+      });
+    });
+  });
+}
+
+function renderDevices(){
+  const dg = document.getElementById('deviceGrid');
+  dg.innerHTML = DEVICES.map((d, i) => `
+    <div class="card card-clickable" data-device="${i}">
+      ${deviceSVG(d.icon)}
+      <h3>${d.name}</h3>
+      <p>${d.colors.length} цветов на выбор.</p>
+      <div class="flavors">${d.colors.slice(0,3).map(c => `<span class="flavor">${c}</span>`).join('')}${d.colors.length > 3 ? `<span class="flavor">+${d.colors.length-3}</span>` : ''}</div>
+      <div class="price">${d.price} ₽</div>
+    </div>
+  `).join('');
+  dg.querySelectorAll('[data-device]').forEach(card => {
+    card.addEventListener('click', () => {
+      const d = DEVICES[+card.dataset.device];
+      const opts = d.colors.map(c => ({ label: c, value: c, note: d.price + ' ₽' }));
+      openPicker(d.name, 'Выбери цвет устройства', opts, (color) => {
+        addToCart('Устройство', d.name + ' — ' + color, d.price);
+      });
+    });
+  });
+}
+
+function renderServices(){
+  const sg = document.getElementById('serviceGrid');
+  sg.innerHTML = SERVICES.map((s,i) => `
+    <div class="card">
+      <span class="emoji">${s.emoji}</span>
+      <h3>${s.name}</h3>
+      <p>${s.desc}</p>
+      <div class="price">${s.price === 0 ? 'Бесплатно' : s.price + ' ₽'} <small>${s.unit}</small></div>
+      <button class="order-btn" data-service="${i}">В корзину</button>
+    </div>
+  `).join('');
+  sg.querySelectorAll('[data-service]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const s = SERVICES[+btn.dataset.service];
+      addToCart('Услуга', s.name, s.price);
+    });
+  });
+}
+
+/* ============ КОНСТРУКТОР ЖИЖИ ============ */
+const buildBrand = document.getElementById('buildBrand');
+const buildFlavor = document.getElementById('buildFlavor');
+const buildStrength = document.getElementById('buildStrength');
+const buildVolume = document.getElementById('buildVolume');
+const buildResult = document.getElementById('buildResult');
+
+function initBuilder(){
+  buildBrand.innerHTML = Object.keys(BRANDS).map(b => `<option value="${b}">${b}</option>`).join('');
+  updateBuildFlavors();
+  buildBrand.addEventListener('change', updateBuildFlavors);
+  [buildBrand, buildFlavor, buildStrength, buildVolume].forEach(el => el.addEventListener('change', updateBuildResult));
+  updateBuildResult();
+}
+function updateBuildFlavors(){
+  const brand = buildBrand.value;
+  buildFlavor.innerHTML = BRANDS[brand].map(x => `<option value="${x.f}">${x.e} ${x.f}</option>`).join('');
+  updateBuildResult();
+}
+function updateBuildResult(){
+  const brand = buildBrand.value;
+  const flavor = buildFlavor.value;
+  const strength = buildStrength.value;
+  const volume = +buildVolume.value;
+  const price = Math.round((350 + (volume - 30) * 8) + (strength > 0 ? 50 : 0));
+  buildResult.textContent = `${brand} — ${flavor}, ${strength} мг, ${volume} мл — ${price} ₽`;
+}
+document.getElementById('orderBuilder').addEventListener('click', () => {
+  const brand = buildBrand.value;
+  const flavor = buildFlavor.value;
+  const strength = buildStrength.value;
+  const volume = +buildVolume.value;
+  const price = Math.round((350 + (volume - 30) * 8) + (strength > 0 ? 50 : 0));
+  addToCart('Микс', `${brand} — ${flavor}, ${strength} мг, ${volume} мл`, price);
+});
+
+/* ============ КОНСТРУКТОР ЛИМОНАДОВ ============ */
+const drinkBase = document.getElementById('drinkBase');
+const drinkSyrup1 = document.getElementById('drinkSyrup1');
+const drinkSyrup2 = document.getElementById('drinkSyrup2');
+const drinkSyrup3 = document.getElementById('drinkSyrup3');
+const drinkResult = document.getElementById('drinkResult');
+
+function initDrinks(){
+  const opts = SYRUPS.map(s => `<option value="${s}">${s}</option>`).join('');
+  drinkSyrup1.innerHTML = opts;
+  drinkSyrup2.innerHTML = opts;
+  drinkSyrup3.innerHTML = opts;
+  [drinkBase, drinkSyrup1, drinkSyrup2, drinkSyrup3].forEach(el => el.addEventListener('change', updateDrinkResult));
+  updateDrinkResult();
+}
+function updateDrinkResult(){
+  const base = drinkBase.value;
+  const syrups = [drinkSyrup1.value, drinkSyrup2.value, drinkSyrup3.value];
+  const price = BASE_PRICES[base] + syrups.length * SYRUP_PRICE;
+  const baseName = base === 'limonad' ? 'Лимонад' : 'Кофе';
+  drinkResult.textContent = `${baseName} + ${syrups.join(', ')} — ${price} ₽`;
+}
+document.getElementById('orderDrink').addEventListener('click', () => {
+  const base = drinkBase.value;
+  const syrups = [drinkSyrup1.value, drinkSyrup2.value, drinkSyrup3.value];
+  const price = BASE_PRICES[base] + syrups.length * SYRUP_PRICE;
+  const baseName = base === 'limonad' ? 'Лимонад' : 'Кофе';
+  addToCart('Напиток', `${baseName} + ${syrups.join(', ')}`, price);
+});
+
+/* ============ АДМИНКА ============ */
+function renderAdmin(){
+  const orders = loadOrders();
+  const users = loadUsers();
+  const ordersEl = document.getElementById('adminOrders');
+  const usersEl = document.getElementById('adminUsers');
+
+  ordersEl.innerHTML = orders.length ? orders.map(o => `
+    <div class="admin-row" data-oid="${o.id}">
+      <div class="av">${avatarSVG(o.avatar)}</div>
+      <div class="col">
+        <div class="name">${o.item} — ${o.price === 0 ? 'бесплатно' : o.price + ' ₽'} <span class="status-badge ${o.status === 'done' ? 'status-done' : 'status-new'}">${o.status === 'done' ? 'выполнен' : 'новый'}</span></div>
+        <div class="meta">${o.type} • ${o.nick} (${o.email}) • ${new Date(o.created).toLocaleString('ru-RU')}</div>
+        <div class="order-details" id="od_${o.id}">
+          <b>Состав заказа:</b><br>
+          ${(o.details && o.details.length ? o.details : [o.item]).map(d => `• ${d}`).join('<br>')}
+        </div>
+      </div>
+      <div class="actions">
+        <button class="mini-btn" data-toggle="${o.id}">Подробнее</button>
+        ${o.status !== 'done' ? `<button class="mini-btn" data-done="${o.id}">Выполнен</button>` : ''}
+        <button class="mini-btn danger" data-del="${o.id}">Удалить</button>
+      </div>
+    </div>
+  `).join('') : '<div class="admin-row"><div class="col"><div class="meta">Заказов пока нет.</div></div></div>';
+
+  usersEl.innerHTML = users.map(u => `
+    <div class="admin-row">
+      <div class="av">${avatarSVG(u.avatar)}</div>
+      <div class="col">
+        <div class="name">${u.nick} ${u.role === 'admin' ? '👑' : ''}</div>
+        <div class="meta">${u.email} • ${u.phone} • рег. ${new Date(u.created).toLocaleString('ru-RU')}</div>
+      </div>
+    </div>
+  `).join('');
+
+  ordersEl.querySelectorAll('[data-toggle]').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = b.dataset.toggle;
+      const d = document.getElementById('od_' + id);
+      if (d) d.classList.toggle('open');
+    });
+  });
+  ordersEl.querySelectorAll('[data-done]').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = +b.dataset.done;
+      const arr = loadOrders();
+      const o = arr.find(x => x.id === id);
+      if (o) { o.status = 'done'; saveOrders(arr); renderAdmin(); showToast('Заказ отмечен выполненным', '✅'); }
+    });
+  });
+  ordersEl.querySelectorAll('[data-del]').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = +b.dataset.del;
+      const arr = loadOrders().filter(x => x.id !== id);
+      saveOrders(arr); renderAdmin(); showToast('Заказ удалён', '🗑️');
+    });
+  });
+}
+
+document.querySelectorAll('.admin-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const isOrders = tab.dataset.tab === 'orders';
+    document.getElementById('adminOrders').style.display = isOrders ? 'flex' : 'none';
+    document.getElementById('adminUsers').style.display = isOrders ? 'none' : 'flex';
+  });
+});
+
+/* ============ МЕНЮ ============ */
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+burger.addEventListener('click', () => menu.classList.toggle('open'));
+
+/* ============ УВЕДОМЛЕНИЯ ============ */
+const toastStack = document.getElementById('toastStack');
+const popMessages = [
+  "Пузырь лопнул! 🫧", "+1 к атмосфере ✨", "Поп! 💥", "Ещё один лопнул 🫧",
+  "Атмосфера растёт 🌿", "Бульк! 💧", "Красота! 🌈", "Лопаем дальше 🔥",
+  "Прямо в вайб 🎧", "Фрутижер Аэро! ☁️"
+];
+function showToast(text, icon){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span class="ic">${icon || '🫧'}</span><span>${text}</span>`;
+  toastStack.appendChild(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 320); }, 1800);
+}
+
+/* ============ ПУЗЫРИ ============ */
+(function initBubbles(){
+  const MAX_BUBBLES = 14;
+  const bubbles = [];
+  function isFreeZone(x, y, size){
+    const el = document.elementFromPoint(x + size/2, y + size/2);
+    if (!el) return true;
+    if (el.closest('.card, button, a, input, select, .player, .cart-bar, .modal, .toast, header, .float-win, .side-nav')) return false;
+    return true;
+  }
+  function createBubble(){
+    const size = 30 + Math.random() * 66;
+    let x = Math.random() * (window.innerWidth - size);
+    let y = Math.random() * (window.innerHeight - size);
+    let tries = 0;
+    while (!isFreeZone(x, y, size) && tries < 20) {
+      x = Math.random() * (window.innerWidth - size);
+      y = Math.random() * (window.innerHeight - size);
+      tries++;
+    }
+    const el = document.createElement('div');
+    el.className = 'bubble-popper';
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.opacity = (0.75 + Math.random() * 0.25).toFixed(2);
+    const driftX = (Math.random() - 0.5) * 70;
+    const driftY = (Math.random() - 0.5) * 70;
+    const dur = 8 + Math.random() * 10;
+    el.animate([
+      { transform: 'translate(0,0)' },
+      { transform: `translate(${driftX}px, ${driftY}px)` },
+      { transform: 'translate(0,0)' }
+    ], { duration: dur * 1000, iterations: Infinity, easing: 'ease-in-out' });
+    el.addEventListener('click', (e) => { e.stopPropagation(); popBubble(el); });
+    document.body.appendChild(el);
+    bubbles.push(el);
+  }
+  function popBubble(el){
+    if (el.classList.contains('pop')) return;
+    el.classList.add('pop');
+    playPopSound();
+    showToast(popMessages[Math.floor(Math.random() * popMessages.length)], '🫧');
+    setTimeout(() => {
+      el.remove();
+      const i = bubbles.indexOf(el);
+      if (i > -1) bubbles.splice(i, 1);
+      if (bubbles.length < MAX_BUBBLES) createBubble();
+    }, 310);
+  }
+  let audioCtx = null;
+  function playPopSound(){
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc1 = audioCtx.createOscillator();
+      const g1 = audioCtx.createGain();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(320 + Math.random() * 160, now);
+      osc1.frequency.exponentialRampToValueAtTime(70, now + 0.16);
+      g1.gain.setValueAtTime(0.55, now);
+      g1.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc1.connect(g1).connect(audioCtx.destination);
+      osc1.start(now); osc1.stop(now + 0.22);
+      const osc2 = audioCtx.createOscillator();
+      const g2 = audioCtx.createGain();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(1200 + Math.random() * 800, now);
+      osc2.frequency.exponentialRampToValueAtTime(400, now + 0.06);
+      g2.gain.setValueAtTime(0.3, now);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc2.connect(g2).connect(audioCtx.destination);
+      osc2.start(now); osc2.stop(now + 0.09);
+      const bufferSize = audioCtx.sampleRate * 0.08;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const g3 = audioCtx.createGain();
+      g3.gain.setValueAtTime(0.18, now);
+      g3.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      noise.connect(g3).connect(audioCtx.destination);
+      noise.start(now);
+    } catch(e) {}
+  }
+  for (let i = 0; i < MAX_BUBBLES; i++) setTimeout(createBubble, i * 120);
+  setInterval(() => { if (bubbles.length < MAX_BUBBLES) createBubble(); }, 2500);
+})();
+
+/* ============ ПЛЕЕР + ГРОМКОСТЬ ============ */
+const tracks = [
+  { name: "Fresh Waters", artist: "A-duration", src: "fresh-waters.mp3" },
+  { name: "Glass",        artist: "A-duration", src: "glass.mp3" },
+  { name: "Aqua",         artist: "A-duration", src: "aqua.mp3" }
+];
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('play');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+const trackName = document.getElementById('trackName');
+const artistName = document.getElementById('artistName');
+const cover = document.getElementById('cover');
+const bar = document.getElementById('bar');
+const volume = document.getElementById('volume');
+let idx = 0, playing = false;
+
+audio.volume = 0.5;
+volume.addEventListener('input', () => { audio.volume = parseFloat(volume.value); });
+
+function loadTrack(i){
+  idx = (i + tracks.length) % tracks.length;
+  const t = tracks[idx];
+  audio.src = t.src;
+  trackName.textContent = t.name;
+  artistName.textContent = t.artist;
+  bar.style.width = '0%';
+  cover.textContent = '🎵';
+}
+function playTrack(){
+  audio.play().then(() => {
+    playing = true;
+    playBtn.textContent = '⏸';
+    cover.classList.add('spin');
+    cover.textContent = '💿';
+  }).catch(() => {
+    artistName.textContent = 'Положи fresh-waters.mp3 рядом с index.html';
+  });
+}
+function pauseTrack(){
+  audio.pause();
+  playing = false;
+  playBtn.textContent = '▶';
+  cover.classList.remove('spin');
+  cover.textContent = '🎵';
+}
+playBtn.addEventListener('click', () => { if(playing) pauseTrack(); else playTrack(); });
+prevBtn.addEventListener('click', () => { loadTrack(idx - 1); if(playing) playTrack(); });
+nextBtn.addEventListener('click', () => { loadTrack(idx + 1); if(playing) playTrack(); });
+audio.addEventListener('timeupdate', () => { if(audio.duration) bar.style.width = (audio.currentTime / audio.duration * 100) + '%'; });
+audio.addEventListener('ended', () => { loadTrack(idx + 1); playTrack(); });
+
+/* ============ СТАРТ ============ */
+renderFlavors();
+renderEnergy();
+renderDevices();
+renderServices();
+initBuilder();
+initDrinks();
+renderAvatarGrid();
+updateAuthUI();
+loadTrack(0);
+</script>
+</body>
+</html>

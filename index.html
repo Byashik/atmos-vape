@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtmΩs — Панель сотрудника</title>
+<style>
+  body{font-family:"Segoe UI",Tahoma,sans-serif;background:#0b2230;color:#dff7ff;margin:0;padding:16px;}
+  h1{color:#8fe3ff;}
+  .box{background:#123a4a;border:1px solid #2a7a9a;border-radius:12px;padding:12px;margin-bottom:14px;}
+  input,select,button{padding:8px 10px;border-radius:8px;border:1px solid #4fc6ff;background:#0e3442;color:#dff7ff;margin:4px 0;}
+  button{cursor:pointer;background:linear-gradient(180deg,#2a9fd6,#1a6fa8);border-color:#8fe3ff;font-weight:700;}
+  button:disabled{opacity:.5;cursor:not-allowed;}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;}
+  th,td{border-bottom:1px solid #2a7a9a;padding:6px 8px;text-align:left;}
+  .ok{background:#124a22;border-color:#6fcf4a;color:#c9ffb0;padding:10px;border-radius:8px;margin:10px 0;}
+  .err{background:#4a1a2a;border-color:#ff8fb0;color:#ffb3c8;padding:10px;border-radius:8px;margin:10px 0;}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:700;}
+  .badge.avail{background:#124a22;color:#c9ffb0;}
+  .badge.booked{background:#4a2a12;color:#ffd08a;}
+</style>
+</head>
+<body>
+<h1>AtmΩs — панель сотрудника</h1>
+
+<div class="box">
+  <label>Поиск клиента: <input id="clientSearch" placeholder="Имя или телефон"></label>
+  <button id="resetClientSearch">Сбросить</button>
+  <table id="clientsTable">
+    <thead><tr><th>ID</th><th>Клиент</th><th>Телефон</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="box">
+  <label>Поиск экземпляра: <input id="unitSearch" placeholder="Серийный номер или модель"></label>
+  <select id="unitFilter">
+    <option value="all">Все</option>
+    <option value="available">Свободные</option>
+    <option value="booked">В брони</option>
+    <option value="sold">Проданы</option>
+  </select>
+  <button id="resetUnitSearch">Сбросить</button>
+  <table id="unitsTable">
+    <thead><tr><th>ID</th><th>Серийный №</th><th>Модель</th><th>Статус</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="box">
+  <h3>Оформить бронь</h3>
+  <label>Клиент:
+    <select id="bookingClient"><option value="">— выбери клиента —</option></select>
+  </label>
+  <label>Срок возврата: <input type="date" id="bookingDue"></label>
+  <div id="unitsPick"></div>
+  <button id="createBooking">Оформить бронь</button>
+  <div id="result"></div>
+</div>
+
+<div class="box">
+  <h3>Последние брони</h3>
+  <table id="bookingsTable">
+    <thead><tr><th>№</th><th>Клиент</th><th>Экземпляры</th><th>Статус</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
