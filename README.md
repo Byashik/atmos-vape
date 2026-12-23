@@ -131,3 +131,4 @@ erDiagram
         int unit_id FK
         timestamp returned_at
     }
+    <!-- обновлено для PR -->
